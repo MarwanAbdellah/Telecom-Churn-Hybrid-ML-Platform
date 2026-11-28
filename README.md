@@ -1,13 +1,35 @@
-# Telecom Customer Churn: Hybrid Data & ML Platform
+# 📡 Telecom Churn Hybrid Data & ML Platform
 
-Assignment 05 (Route Academy). This turns the supplied architecture into one local project you can run end to end:
+[![CI](https://github.com/MarwanAbdellah/Telecom-Churn-Hybrid-ML-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/MarwanAbdellah/Telecom-Churn-Hybrid-ML-Platform/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
+[![Apache Airflow](https://img.shields.io/badge/Apache%20Airflow-3.3.2-017CEE.svg)](https://airflow.apache.org/)
+[![PySpark](https://img.shields.io/badge/PySpark-4.0.1-E25A1C.svg)](https://spark.apache.org/docs/latest/api/python/)
+[![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-3.9%20KRaft-231F20.svg)](https://kafka.apache.org/)
+[![dbt](https://img.shields.io/badge/dbt-postgres-FF694B.svg)](https://www.getdbt.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791.svg)](https://www.postgresql.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-orange.svg)](https://scikit-learn.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-API-009688.svg)](https://fastapi.tiangolo.com/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-UI-FF4B4B.svg)](https://streamlit.io/)
+[![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED.svg)](https://docs.docker.com/compose/)
+[![uv](https://img.shields.io/badge/uv-managed-green.svg)](https://docs.astral.sh/uv/)
+[![pytest](https://img.shields.io/badge/tests-pytest-0A9EDC.svg)](https://docs.pytest.org/)
+[![Ruff](https://img.shields.io/badge/lint-ruff-E6001A.svg)](https://docs.astral.sh/ruff/)
+[![Black](https://img.shields.io/badge/format-black-000000.svg)](https://github.com/psf/black)
+
+**Telecom Churn Hybrid Data & ML Platform** predicts which telecom customers are likely to **churn** (`churned`: 0 = stays, 1 = leaves) by combining two data paths. A daily **batch** path (Airflow → PySpark → PostgreSQL → dbt) builds one Gold feature row per customer from **120,000 profiles** and **1,020,000 activity events**. An always-on **streaming** path (Kafka → Spark Structured Streaming) adds live events. A scoring worker joins the two, so a customer's risk updates within seconds of a support call, without waiting for the next batch. Everything runs in **Docker Compose**.
+
+Assignment 05 (Route Academy):
 
 - **Batch:** CSV → Airflow → Bronze → PySpark Silver Parquet → PostgreSQL `raw` → dbt Gold
 - **Streaming:** producer → Kafka `telco.activity.raw` → Spark Structured Streaming → `raw.live_events`
-- **ML:** Gold → Filter / Wrapper / Embedded feature selection → train → `artifacts/`
+- **ML:** Gold → Filter / Wrapper / Embedded feature selection (CV on the training split) → train → `artifacts/`
 - **Serving:** scoring worker (Gold + live events + saved model) → `serving.predictions` → FastAPI → Streamlit
 
-![Architecture](docs/architecture.png)
+<p align="center">
+  <img src="docs/architecture.png" alt="Architecture: daily CSVs flow through Airflow, Bronze and PySpark Silver into PostgreSQL raw and dbt Gold; a producer sends events through Kafka and Spark Streaming into raw.live_events; the ML DAG trains a model from Gold; the scoring worker joins Gold, live aggregates and the model into serving.predictions, served by FastAPI and shown in Streamlit" width="560">
+</p>
+
+---
 
 ## Tools and where each one fits
 
