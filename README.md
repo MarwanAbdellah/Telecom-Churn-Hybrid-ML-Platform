@@ -16,7 +16,7 @@
 [![Ruff](https://img.shields.io/badge/lint-ruff-E6001A.svg)](https://docs.astral.sh/ruff/)
 [![Black](https://img.shields.io/badge/format-black-000000.svg)](https://github.com/psf/black)
 
-**Telecom Churn Hybrid Data & ML Platform** predicts which telecom customers are likely to **churn** (`churned`: 0 = stays, 1 = leaves) by combining two data paths. A daily **batch** path (Airflow → PySpark → PostgreSQL → dbt) builds one Gold feature row per customer from **120,000 profiles** and **1,020,000 activity events**. An always-on **streaming** path (Kafka → Spark Structured Streaming) adds live events. A scoring worker joins the two, so a customer's risk updates within seconds of a support call, without waiting for the next batch. Everything runs in **Docker Compose**.
+**Telecom Churn Hybrid Data & ML Platform** predicts which telecom customers will churn (`churned`: 0 = stays, 1 = leaves). It has two data paths. The daily batch path (Airflow → PySpark → PostgreSQL → dbt) turns 120,000 customer profiles and 1,020,000 activity events into one Gold feature row per customer. The streaming path (Kafka → Spark Structured Streaming) runs all the time and stores live events. A scoring worker joins the two, so when a customer calls support, their risk score changes about 20 seconds later instead of at the next daily batch. Everything runs in Docker Compose.
 
 Assignment 05 (Route Academy):
 
