@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_customers
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: churned
+        tests:
+          - accepted_values:
+              values: [0, 1]
+              quote: false
+
+  - name: stg_daily_activity
+    # composite key (customer_id, activity_date): tests/assert_daily_activity_unique.sql
+    columns:
+      - name: customer_id
+        tests: [not_null]
+      - name: activity_date
+        tests: [not_null]
+
+  - name: customer_churn_features
+    description: Gold - one row per customer with the 12 model features
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: snapshot_date
+        tests: [not_null]
+      - name: region
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Cairo", "Alex", "Delta", "UpperEgypt"]
+      - name: plan_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Basic", "Plus", "Premium"]
+      - name: contract_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Monthly", "Annual"]
+      - name: autopay
+        tests:
+          - accepted_values:
+              values: [0, 1]
+              quote: false
+      - name: avg_daily_minutes
+        tests: [not_null]
+      - name: avg_daily_data_gb
+        tests: [not_null]
+      - name: support_calls_30d
+        tests: [not_null]
+      - name: late_payments_30d
+        tests: [not_null]
+      - name: days_since_last_activity
+        tests: [not_null]
+      - name: churned
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+              quote: false

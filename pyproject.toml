@@ -1,0 +1,48 @@
+[project]
+name = "telco-hybrid-platform"
+version = "0.1.0"
+description = "Telecom churn: batch (Airflow, PySpark, dbt) + streaming (Kafka, Spark) + ML scoring served by FastAPI/Streamlit"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "confluent-kafka",
+    "fastapi",
+    "joblib",
+    "numpy",
+    "pandas",
+    "psycopg2-binary",
+    "pydantic",
+    "pyspark==4.0.1",
+    "python-dotenv",
+    "requests",
+    # pinned: the Airflow image trains with this exact version (infra/airflow-requirements.txt)
+    "scikit-learn==1.9.1",
+    "sqlalchemy",
+    "streamlit",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = [
+    "black",
+    "httpx",
+    "pre-commit",
+    "pytest",
+    "ruff",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.black]
+line-length = 88
+extend-exclude = "scripts/generate_data.py"
+
+[tool.ruff]
+line-length = 88
+# generate_data.py is the instructor's file, kept as supplied
+extend-exclude = ["data", "Architecture", "scripts/generate_data.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

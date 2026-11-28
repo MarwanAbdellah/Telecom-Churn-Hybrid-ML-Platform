@@ -1,0 +1,13 @@
+# Local PostgreSQL warehouse; values come from the same env vars as app/config.py
+telco:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5433') | int }}"
+      user: "{{ env_var('POSTGRES_USER', 'demo') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'demo') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'telco') }}"
+      schema: analytics
+      threads: 4

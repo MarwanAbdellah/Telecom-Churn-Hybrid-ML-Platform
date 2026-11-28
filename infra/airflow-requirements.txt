@@ -1,0 +1,7 @@
+# Installed into the Airflow image with Airflow's constraints file.
+# scikit-learn must match pyproject.toml: the API/worker load the model it trains.
+scikit-learn==1.9.1
+joblib
+pyspark
+psycopg2-binary
+python-dotenv

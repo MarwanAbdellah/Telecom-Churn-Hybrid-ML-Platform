@@ -1,0 +1,17 @@
+.venv
+.git
+.env
+**/__pycache__
+.pytest_cache
+.ruff_cache
+*.pdf
+*.zip
+data
+artifacts
+logs
+Architecture
+docs
+screenshots
+tests
+dags
+dbt

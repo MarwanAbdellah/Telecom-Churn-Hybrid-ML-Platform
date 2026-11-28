@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Warehouse inputs loaded by spark/batch_etl.py from Silver Parquet
+    tables:
+      - name: customers
+      - name: daily_activity

@@ -1,0 +1,32 @@
+# Environments and secrets
+.venv/
+.env
+
+# Python / tooling caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Assignment brief, starter archive and starter package (not project code)
+*.pdf
+*.zip
+data/Telecom_Churn/
+Architecture/
+
+# Source CSVs: rebuilt identically by scripts/generate_data.py (seeded)
+data/source/*
+
+# Generated data layers (re-created by the batch / streaming pipelines)
+data/bronze/*
+data/silver/*
+data/checkpoints/*
+!data/*/.gitkeep
+
+# Generated model artifacts and runtime logs
+artifacts/*
+!artifacts/.gitkeep
+logs/
+dbt/telco/target/
+dbt/telco/logs/
+dbt/telco/.user.yml
