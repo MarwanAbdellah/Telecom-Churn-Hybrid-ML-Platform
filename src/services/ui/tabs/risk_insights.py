@@ -16,6 +16,6 @@ def render() -> None:
     if levels:
         st.bar_chart(pd.DataFrame(levels.values()).set_index("risk_level")["customers"])
     st.subheader("Most recently updated scores")
-    limit = st.slider("Rows", 10, 200, 25)
-    recent = api("GET", "/predictions/recent", params={"limit": limit}) or []
+    st.caption("The 20 customers the scoring worker scored most recently")
+    recent = api("GET", "/predictions/recent", params={"limit": 20}) or []
     st.dataframe(pd.DataFrame(recent), use_container_width=True, hide_index=True)
